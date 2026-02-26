@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>شركة المنابر للاستشارات الهندسية - تقدير الرواتب</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap');
+        
+        :root {
+            --apple-bg: #f2f2f7; /* iOS grouped background */
+            --apple-card: #ffffff;
+            --apple-blue: #007aff;
+            --apple-green: #34c759;
+            --apple-red: #ff3b30;
+            --apple-dark: #1c1c1e;
+        }
+
+        body {
+            font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--apple-bg);
+            color: #1c1c1e;
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        [dir="ltr"] body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        /* Apple Style Cards */
+        .apple-card {
+            background: var(--apple-card);
+            border-radius: 24px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.02);
+        }
+
+        /* Apple Segmented Control (Tabs) */
+        .segmented-control {
+            background-color: rgba(118, 118, 128, 0.12);
+            border-radius: 12px;
+            padding: 2px;
+            display: flex;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+        .segmented-control::-webkit-scrollbar { display: none; }
+        
+        .seg-btn {
+            flex: 1;
+            text-align: center;
+            padding: 6px 16px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #3c3c43;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .seg-btn.nav-active {
+            background-color: white;
+            color: black;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12), 0 3px 1px rgba(0, 0, 0, 0.04);
+        }
+
+        /* iOS Toggle Switch */
+        .ios-toggle {
+            appearance: none;
+            width: 50px;
+            height: 30px;
+            background: #e9e9ea;
+            border-radius: 30px;
+            position: relative;
+            cursor: pointer;
+            outline: none;
+            transition: background 0.3s ease;
+            flex-shrink: 0;
+        }
+        .ios-toggle::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 26px;
+            height: 26px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            transition: transform 0.3s cubic-bezier(0.3, 1.5, 0.7, 1);
+        }
+        [dir="rtl"] .ios-toggle::after {
+            left: auto;
+            right: 2px;
+        }
+        .ios-toggle:checked {
+            background: var(--apple-green);
+        }
+        .ios-toggle:checked::after {
+            transform: translateX(20px);
+        }
+        [dir="rtl"] .ios-toggle:checked::after {
+            transform: translateX(-20px);
+        }
+
+        /* iOS Range Slider */
+        input[type=range] {
+            -webkit-appearance: none; 
+            width: 100%;
+            background: transparent; 
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 28px;
+            width: 28px;
+            border-radius: 50%;
+            background: #ffffff;
+            cursor: pointer;
+            margin-top: -11px; 
+            box-shadow: 0 0 4px rgba(0,0,0,0.2), 0 4px 8px rgba(0,0,0,0.15);
+            border: 0.5px solid rgba(0,0,0,0.1);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #e5e5ea;
+            border-radius: 4px;
+        }
+
+        /* Chart Utilities */
+        .chart-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            height: 350px;
+        }
+        @media (max-width: 640px) { .chart-wrapper { height: 250px; } }
+
+        /* General Utilities */
+        .tab-content { display: none; opacity: 0; transition: opacity 0.4s ease; }
+        .tab-content.active { display: block; opacity: 1; animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1); }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+        }
+        
+        .dark-glass {
+            background: rgba(28, 28, 30, 0.85);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+        }
+    </style>
+</head>
+<body class="transition-all duration-300 pb-20">
+
+    <!-- Header / Navigation (Mac Menu Bar Style) -->
+    <nav class="sticky top-0 z-50 glass-panel border-b border-gray-200/50 shadow-[0_1px_3px_rgba(0,0,0,0.02)]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center py-3 gap-4">
+                
+                <!-- Brand -->
+                <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-start">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gradient-to-tr from-blue-600 to-blue-400 rounded-2xl flex items-center justify-center text-white font-bold text-xl shadow-md">M</div>
+                        <div class="flex flex-col">
+                            <span class="font-bold text-base leading-tight text-gray-900 tracking-tight" data-key="nav_brand">شركة المنابر للاستشارات الهندسية</span>
+                            <span class="text-xs text-gray-500 font-medium" data-key="nav_sub_brand">تقدير الرواتب لمهندسي التصميم</span>
+                        </div>
+                    </div>
+                    <!-- Mobile controls inside brand area for space saving -->
+                    <div class="flex md:hidden items-center gap-2">
+                        <button onclick="toggleBranch()" class="bg-gray-100 p-1.5 rounded-full text-lg shadow-sm">🇪🇬</button>
+                        <button onclick="toggleLanguage()" class="bg-gray-100 p-1.5 rounded-full text-xs font-bold text-gray-600 shadow-sm">EN</button>
+                    </div>
+                </div>
+                
+                <!-- Segmented Control (Tabs) -->
+                <div class="segmented-control w-full md:w-auto">
+                    <button onclick="switchTab('overview')" class="seg-btn nav-active" id="btn-overview" data-key="nav_overview">نظرة عامة</button>
+                    <button onclick="switchTab('guide')" class="seg-btn" id="btn-guide" data-key="nav_guide">دليل المستخدم</button>
+                    <button onclick="switchTab('bands')" class="seg-btn" id="btn-bands" data-key="nav_bands">الرواتب</button>
+                    <button onclick="switchTab('calculator')" class="seg-btn" id="btn-calculator" data-key="nav_sim">التعيين</button>
+                    <button onclick="switchTab('increase')" class="seg-btn" id="btn-increase" data-key="nav_increase">الزيادة</button>
+                </div>
+
+                <!-- Desktop Controls -->
+                <div class="hidden md:flex items-center gap-2">
+                    <button onclick="toggleBranch()" class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white shadow-sm border border-gray-200 text-sm font-semibold hover:bg-gray-50 transition">
+                        <span id="branchFlag">🇪🇬</span> <span id="branchLabel">القاهرة</span>
+                    </button>
+                    <button onclick="toggleLanguage()" class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-white shadow-sm border border-gray-200 text-sm font-semibold hover:bg-gray-50 transition">
+                        <span>🌐</span> <span id="langLabel">EN</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+        <!-- TAB: OVERVIEW -->
+        <div id="overview" class="tab-content active space-y-12">
+            <!-- HERO SECTION -->
+            <section class="text-center space-y-5 py-10">
+                <h1 class="text-4xl md:text-5xl font-extrabold text-gray-900 tracking-tight" data-key="hero_title">نظام تقييم الكفاءات وتحديد الرواتب</h1>
+                <p class="text-lg text-gray-500 max-w-2xl mx-auto font-medium" data-key="hero_subtitle">
+                    منهجية علمية ترتكز على القيمة المضافة والكفاءة التشغيلية لمهندسي التصميم.
+                </p>
+                <div class="flex justify-center gap-3 mt-6">
+                    <div class="glass-panel px-5 py-2 rounded-full shadow-sm border border-white text-sm font-semibold text-gray-600">
+                        <span class="text-blue-500" data-key="hero_branch_label">الفرع:</span> <span id="heroBranchName">القاهرة</span>
+                    </div>
+                    <div class="glass-panel px-5 py-2 rounded-full shadow-sm border border-white text-sm font-semibold text-gray-600">
+                        <span class="text-blue-500" data-key="hero_version_label">الإصدار:</span> 2.0
+                    </div>
+                </div>
+            </section>
+
+            <!-- EVALUATION LOGIC SUMMARY -->
+            <section class="apple-card p-6 md:p-10">
+                <div class="mb-8 border-s-4 border-blue-500 ps-4 rounded-s-sm">
+                    <h2 class="text-2xl font-bold text-gray-900" data-key="logic_title">منطق التقييم</h2>
+                    <p class="text-gray-500 mt-1 font-medium text-sm" data-key="logic_desc">عملية خطية تبدأ بالموارد البشرية ثم التقييم الفني.</p>
+                </div>
+
+                <div class="grid md:grid-cols-12 gap-8 items-stretch">
+                    
+                    <!-- Step 1: HR -->
+                    <div class="md:col-span-5 bg-gray-50 rounded-3xl p-6 border border-gray-100 relative overflow-hidden">
+                        <div class="absolute top-0 start-0 w-full h-1 bg-red-500"></div>
+                        <div class="flex items-center justify-between mb-4 mt-2">
+                            <span class="text-xs font-bold uppercase tracking-widest text-red-600 bg-red-100 px-3 py-1 rounded-full" data-key="step1_badge">المرحلة 1</span>
+                            <span class="text-2xl bg-white p-2 rounded-full shadow-sm">🛑</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2" data-key="step1_title">شروط القبول المبدئي</h3>
+                        <p class="text-sm text-gray-500 mb-6 font-medium" data-key="step1_desc">الاستبعاد الفوري في حال عدم الاستيفاء.</p>
+                        
+                        <div class="space-y-3 bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
+                            <div class="flex items-center gap-3 pb-3 border-b border-gray-50">
+                                <div class="w-6 h-6 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-xs font-bold">1</div>
+                                <span class="text-sm font-semibold text-gray-700" data-key="req_english">إتقان اللغة والتواصل</span>
+                            </div>
+                            <div class="flex items-center gap-3 pb-3 border-b border-gray-50">
+                                <div class="w-6 h-6 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-xs font-bold">2</div>
+                                <span class="text-sm font-semibold text-gray-700" data-key="req_culture">الملاءمة الثقافية</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <div class="w-6 h-6 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-xs font-bold">3</div>
+                                <span class="text-sm font-semibold text-gray-700" data-key="req_docs">الشهادة الأكاديمية والاعتمادات</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Arrow -->
+                    <div class="hidden md:flex md:col-span-1 items-center justify-center">
+                        <span class="text-3xl text-gray-300 rtl:rotate-180 transform">➔</span>
+                    </div>
+
+                    <!-- Step 2: Scoring -->
+                    <div class="md:col-span-6 bg-gray-50 rounded-3xl p-6 border border-gray-100 relative overflow-hidden">
+                        <div class="absolute top-0 start-0 w-full h-1 bg-blue-500"></div>
+                        <div class="flex items-center justify-between mb-4 mt-2">
+                            <span class="text-xs font-bold uppercase tracking-widest text-blue-600 bg-blue-100 px-3 py-1 rounded-full" data-key="step2_badge">المرحلة 2</span>
+                            <span class="text-2xl bg-white p-2 rounded-full shadow-sm">⚖️</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-6" data-key="step2_title">التقييم الفني الموزون (100%)</h3>
+                        
+                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex flex-col sm:flex-row gap-6 items-center">
+                            <div class="w-full sm:w-1/2 h-40 relative">
+                                <canvas id="weightsChart"></canvas>
+                            </div>
+                            <div class="w-full sm:w-1/2 space-y-3">
+                                <div class="flex justify-between items-center text-sm font-semibold">
+                                    <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-500"></span> <span data-key="w_exp">الخبرة</span></span>
+                                    <span class="text-gray-900">45%</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm font-semibold">
+                                    <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-cyan-500"></span> <span data-key="w_tech">الفني</span></span>
+                                    <span class="text-gray-900">25%</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm font-semibold">
+                                    <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-amber-500"></span> <span data-key="w_degree">العلمية</span></span>
+                                    <span class="text-gray-900">10%</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm font-semibold">
+                                    <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-teal-500"></span> <span data-key="w_cert">المهنية</span></span>
+                                    <span class="text-gray-900">10%</span>
+                                </div>
+                                <div class="flex justify-between items-center text-sm font-semibold">
+                                    <span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-purple-500"></span> <span data-key="w_admin">الإدارية</span></span>
+                                    <span class="text-gray-900">10%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- TAB: USER GUIDE (iOS Settings style) -->
+        <div id="guide" class="tab-content space-y-6">
+            <div class="mb-4 px-2">
+                <h2 class="text-3xl font-bold text-gray-900" data-key="guide_title">دليل السياسات والإجراءات</h2>
+            </div>
+
+            <div class="apple-card overflow-hidden">
+                <div class="p-6 border-b border-gray-100 bg-gray-50/50">
+                    <h3 class="text-lg font-bold text-gray-900" data-key="guide_sec1_title">1. المقدمة والهدف من النظام</h3>
+                    <p class="text-sm text-gray-500 mt-2" data-key="guide_sec1_desc">يسعى هذا النظام إلى الارتقاء بعملية التوظيف وتحديد المخصصات المالية.</p>
+                </div>
+                <div class="p-0">
+                    <!-- iOS grouped list style -->
+                    <div class="flex flex-col">
+                        <div class="flex items-center justify-between p-4 border-b border-gray-100 ms-4">
+                            <div>
+                                <span class="font-semibold text-gray-900 block" data-key="obj_1">الموضوعية</span>
+                                <span class="text-xs text-gray-500" data-key="obj_1_desc">ربط الراتب بالدرجة الفنية وليس الخبرة فقط.</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-4 border-b border-gray-100 ms-4">
+                            <div>
+                                <span class="font-semibold text-gray-900 block" data-key="obj_2">العدالة</span>
+                                <span class="text-xs text-gray-500" data-key="obj_2_desc">توحيد معايير التقييم لجميع المتقدمين.</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-4 ms-4">
+                            <div>
+                                <span class="font-semibold text-gray-900 block" data-key="obj_3">التحفيز</span>
+                                <span class="text-xs text-gray-500" data-key="obj_3_desc">ربط المستحقات بالأداء الفعلي بعد التجربة.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Table Card -->
+            <div class="apple-card overflow-hidden">
+                <div class="p-6 border-b border-gray-100 bg-gray-50/50">
+                    <h3 class="text-lg font-bold text-gray-900" data-key="guide_sec2_title">2. المسؤوليات والصلاحيات</h3>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full text-sm text-start">
+                        <thead class="bg-white border-b border-gray-200">
+                            <tr>
+                                <th class="px-6 py-3 text-start font-semibold text-gray-500" data-key="col_role">الدور الوظيفي</th>
+                                <th class="px-6 py-3 text-start font-semibold text-gray-500" data-key="col_tasks">المهام</th>
+                                <th class="px-6 py-3 text-start font-semibold text-gray-500" data-key="col_auth">الصلاحية</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100">
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 font-bold text-gray-900" data-key="role_hr">إدارة الموارد البشرية</td>
+                                <td class="px-6 py-4 text-gray-600 text-xs">إدخال البيانات، القبول المبدئي، صياغة العقد.</td>
+                                <td class="px-6 py-4 text-gray-600 text-xs font-semibold text-blue-600" data-key="auth_hr">اعتماد إجرائي</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 font-bold text-gray-900" data-key="role_mgr">المدير الفني المباشر</td>
+                                <td class="px-6 py-4 text-gray-600 text-xs">إجراء المقابلة، رصد الدرجات.</td>
+                                <td class="px-6 py-4 text-gray-600 text-xs font-semibold text-blue-600" data-key="auth_mgr">توصية فنية</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 font-bold text-gray-900" data-key="role_head">مدير التصميم</td>
+                                <td class="px-6 py-4 text-gray-600 text-xs">مراجعة التقييمات، الفصل في التباين.</td>
+                                <td class="px-6 py-4 text-gray-600 text-xs font-semibold text-green-600" data-key="auth_head">اعتماد نهائي</td>
+                            </tr>
+                            <tr class="hover:bg-gray-50">
+                                <td class="px-6 py-4 font-bold text-gray-900" data-key="role_exec">الإدارة العليا</td>
+                                <td class="px-6 py-4 text-gray-600 text-xs">التوجيه الاستراتيجي.</td>
+                                <td class="px-6 py-4 text-gray-600 text-xs font-semibold text-purple-600" data-key="auth_exec">اعتماد استثنائي</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="apple-card p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-2" data-key="guide_sec4_title">احتساب الراتب وجبر الكسور</h3>
+                    <div class="bg-gray-100 p-4 rounded-xl text-center font-mono font-bold text-gray-800 text-sm mb-4" dir="ltr" data-key="guide_sec4_formula">
+                        (Score % × (Max - Min)) + Min
+                    </div>
+                    <p class="text-sm text-gray-500" data-key="guide_sec4_desc2">
+                        يقوم النظام آلياً بتقريب الراتب لأقرب وحدة صحيحة لضمان المظهر الاحترافي.
+                    </p>
+                </div>
+                <div class="apple-card p-6 bg-gradient-to-br from-amber-50 to-white border-amber-100">
+                    <h3 class="text-lg font-bold text-amber-900 mb-2" data-key="guide_sec5_title">حافز ما بعد التثبيت</h3>
+                    <ul class="text-sm space-y-3 mt-4">
+                        <li class="flex justify-between items-center pb-2 border-b border-amber-100/50">
+                            <span class="font-medium text-amber-900" data-key="prob_high">أداء متميز (10/10)</span> 
+                            <span class="font-bold text-green-600 bg-green-100 px-2 py-0.5 rounded-full text-xs">+10%</span>
+                        </li>
+                        <li class="flex justify-between items-center pb-2 border-b border-amber-100/50">
+                            <span class="font-medium text-amber-900" data-key="prob_mid">أداء قياسي (5/10)</span> 
+                            <span class="font-bold text-blue-600 bg-blue-100 px-2 py-0.5 rounded-full text-xs">+5%</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: BANDS -->
+        <div id="bands" class="tab-content space-y-6">
+            <div class="mb-4 px-2">
+                <h2 class="text-3xl font-bold text-gray-900" data-key="bands_title">نطاقات الرواتب (G0 - G6)</h2>
+                <p class="text-sm text-gray-500 font-medium mt-1" data-key="bands_subtitle">القيم معروضة بناءً على الفرع المحدد.</p>
+            </div>
+            
+            <div class="apple-card p-6">
+                <div class="chart-wrapper"><canvas id="salaryChart"></canvas></div>
+            </div>
+            
+            <div class="apple-card overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="min-w-full divide-y divide-gray-100 text-sm">
+                        <thead class="bg-gray-50">
+                            <tr>
+                                <th class="px-6 py-4 text-start font-semibold text-gray-500" data-key="tbl_grade">الدرجة</th>
+                                <th class="px-6 py-4 text-start font-semibold text-gray-500" data-key="tbl_exp">الخبرة</th>
+                                <th class="px-6 py-4 text-start font-semibold text-gray-500 hidden md:table-cell" data-key="tbl_pos">المسميات</th>
+                                <th class="px-6 py-4 text-end font-semibold text-gray-500" id="tblRangeHeader">النطاق</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-gray-100" id="bandsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: HIRING CALCULATOR -->
+        <div id="calculator" class="tab-content space-y-6">
+            <div class="mb-4 px-2">
+                <h2 class="text-3xl font-bold text-gray-900" data-key="sim_title">محاكي التعيين</h2>
+            </div>
+            
+            <div class="grid lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- INPUTS (Left) -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Gatekeeper -->
+                    <div class="apple-card p-6">
+                        <h4 class="font-bold text-gray-900 mb-4 text-lg">1. الشروط الأساسية</h4>
+                        <div class="space-y-4">
+                            <label class="flex items-center justify-between cursor-pointer">
+                                <span class="text-gray-700 font-medium text-sm" data-key="req_english">إتقان اللغة والتواصل</span>
+                                <input type="checkbox" id="checkEnglish" class="ios-toggle" onchange="updateCalculator()">
+                            </label>
+                            <div class="w-full h-px bg-gray-100"></div>
+                            <label class="flex items-center justify-between cursor-pointer">
+                                <span class="text-gray-700 font-medium text-sm" data-key="req_culture">الملاءمة الثقافية</span>
+                                <input type="checkbox" id="checkCulture" class="ios-toggle" onchange="updateCalculator()">
+                            </label>
+                            <div class="w-full h-px bg-gray-100"></div>
+                            <label class="flex items-center justify-between cursor-pointer">
+                                <span class="text-gray-700 font-medium text-sm" data-key="req_docs">الشهادات والاعتمادات</span>
+                                <input type="checkbox" id="checkDoc" class="ios-toggle" onchange="updateCalculator()">
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Sliders -->
+                    <div id="inputContainer" class="apple-card p-6 opacity-40 pointer-events-none transition-opacity duration-300">
+                        <h4 class="font-bold text-gray-900 mb-6 text-lg">2. التقييم الفني</h4>
+                        
+                        <div class="space-y-6">
+                            <!-- Experience -->
+                            <div class="bg-gray-50 p-4 rounded-2xl border border-gray-100">
+                                <div class="flex justify-between items-center mb-3">
+                                    <span class="font-semibold text-sm text-gray-800" data-key="w_exp">سنوات الخبرة</span>
+                                    <input type="number" id="inputYears" value="3" min="0" max="40" step="0.5" class="w-16 p-1.5 bg-white border border-gray-200 rounded-lg text-center font-bold text-blue-600 focus:outline-none focus:border-blue-500" oninput="updateCalculator()">
+                                </div>
+                                <input type="range" id="sliderYears" value="3" min="0" max="35" step="0.5" oninput="document.getElementById('inputYears').value = this.value; updateCalculator()">
+                            </div>
+
+                            <!-- Tech -->
+                            <div>
+                                <div class="flex justify-between text-sm font-medium mb-2">
+                                    <span class="text-gray-600" data-key="w_tech">المقابلة الفنية</span>
+                                    <span id="valTech" class="font-bold text-cyan-600 bg-cyan-50 px-2 py-0.5 rounded-md">7/10</span>
+                                </div>
+                                <input type="range" id="scoreTech" min="0" max="10" value="7" oninput="updateCalculator()">
+                            </div>
+                            <!-- Degree -->
+                            <div>
+                                <div class="flex justify-between text-sm font-medium mb-2">
+                                    <span class="text-gray-600" data-key="w_degree">الشهادات العلمية</span>
+                                    <span id="valDegree" class="font-bold text-amber-600 bg-amber-50 px-2 py-0.5 rounded-md">5/10</span>
+                                </div>
+                                <input type="range" id="scoreDegree" min="0" max="10" value="5" oninput="updateCalculator()">
+                            </div>
+                            <!-- Cert -->
+                            <div>
+                                <div class="flex justify-between text-sm font-medium mb-2">
+                                    <span class="text-gray-600" data-key="w_cert">الشهادات المهنية</span>
+                                    <span id="valCert" class="font-bold text-teal-600 bg-teal-50 px-2 py-0.5 rounded-md">5/10</span>
+                                </div>
+                                <input type="range" id="scoreCert" min="0" max="10" value="5" oninput="updateCalculator()">
+                            </div>
+                            <!-- Admin -->
+                            <div>
+                                <div class="flex justify-between text-sm font-medium mb-2">
+                                    <span class="text-gray-600" data-key="w_admin">المهام الإدارية</span>
+                                    <span id="valAdmin" class="font-bold text-purple-600 bg-purple-50 px-2 py-0.5 rounded-md">5/10</span>
+                                </div>
+                                <input type="range" id="scoreAdmin" min="0" max="10" value="5" oninput="updateCalculator()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OUTPUTS (Right - Wallet Style Card) -->
+                <div class="lg:col-span-7 sticky top-24">
+                    <div class="apple-card overflow-hidden shadow-xl border-0 bg-[#1c1c1e] text-white relative h-full min-h-[500px] flex flex-col">
+                        
+                        <!-- Overlay Block -->
+                        <div id="gateOverlay" class="absolute inset-0 dark-glass z-20 flex flex-col items-center justify-center text-center p-8 transition-opacity duration-300">
+                            <div class="w-16 h-16 bg-red-500/20 rounded-full flex items-center justify-center mb-4">
+                                <span class="text-3xl">🔒</span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2 text-white" data-key="err_gate_title">الصلاحية مقفلة</h3>
+                            <p class="text-gray-400 text-sm font-medium" data-key="err_gate_msg">يجب تفعيل الشروط الأساسية أولاً.</p>
+                        </div>
+
+                        <!-- Top Main Card -->
+                        <div class="p-8 pb-10 bg-gradient-to-br from-[#2c2c2e] to-[#1c1c1e]">
+                            <div class="flex justify-between items-start mb-8">
+                                <div>
+                                    <div class="text-gray-400 text-xs font-semibold tracking-wider uppercase mb-2" data-key="res_gross">الراتب الإجمالي المقترح</div>
+                                    <div class="flex items-baseline gap-2" dir="ltr">
+                                        <span id="resultSalary" class="text-6xl font-black tracking-tighter text-white">0</span>
+                                        <span class="text-xl font-bold text-blue-500 currency-label">EGP</span>
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <div id="resultGrade" class="bg-blue-600/20 text-blue-400 px-4 py-1.5 rounded-xl text-sm font-bold inline-block mb-2 border border-blue-500/30">G0</div>
+                                    <div id="resultRole" class="text-gray-400 text-xs font-medium max-w-[150px] leading-tight">Intern</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Progress Bar Apple Style -->
+                            <div class="h-3 bg-[#3a3a3c] rounded-full overflow-hidden flex mb-3" id="scoreBar">
+                                <div id="barExp" class="h-full bg-blue-500 transition-all duration-500" style="width: 0%"></div>
+                                <div id="barTech" class="h-full bg-cyan-500 transition-all duration-500" style="width: 0%"></div>
+                                <div id="barDegree" class="h-full bg-amber-500 transition-all duration-500" style="width: 0%"></div>
+                                <div id="barCert" class="h-full bg-teal-500 transition-all duration-500" style="width: 0%"></div>
+                                <div id="barAdmin" class="h-full bg-purple-500 transition-all duration-500" style="width: 0%"></div>
+                            </div>
+                            <div class="flex justify-between items-center text-xs font-medium text-gray-400">
+                                <div><span data-key="res_total">التقييم</span>: <span id="resultTotalScore" class="text-white font-bold">0%</span></div>
+                                <span id="simRoundingNote" class="text-[10px] opacity-70">* تم جبر الكسور</span>
+                            </div>
+
+                            <!-- Range limits min/max -->
+                            <div class="grid grid-cols-2 gap-4 mt-8">
+                                <div class="bg-[#2c2c2e]/50 p-4 rounded-2xl border border-white/5 backdrop-blur-md">
+                                    <div class="text-gray-500 text-[10px] font-bold uppercase mb-1" data-key="res_floor">الحد الأدنى</div>
+                                    <div id="resultMin" class="font-mono text-lg font-bold text-gray-200">0</div>
+                                </div>
+                                <div class="bg-[#2c2c2e]/50 p-4 rounded-2xl border border-white/5 backdrop-blur-md">
+                                    <div class="text-gray-500 text-[10px] font-bold uppercase mb-1" data-key="res_ceiling">الحد الأعلى</div>
+                                    <div id="resultMax" class="font-mono text-lg font-bold text-gray-200">0</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Card (Probation) -->
+                        <div class="p-8 bg-[#1c1c1e] flex-grow border-t border-white/10">
+                            <h4 class="text-white text-sm font-bold mb-5 flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                                <span data-key="prob_scenarios_title">ما بعد فترة التجربة</span>
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center p-4 bg-[#2c2c2e] rounded-2xl">
+                                    <div class="text-xs font-semibold text-gray-400" data-key="perf_mid">أداء قياسي (جيد)</div>
+                                    <div class="text-end" dir="ltr">
+                                        <div class="text-lg font-bold text-white"><span id="probSalaryMid">0</span></div>
+                                        <div class="text-[10px] font-bold text-blue-400">+5% (<span id="probIncMid">0</span> <span class="currency-label"></span>)</div>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between items-center p-4 bg-gradient-to-r from-blue-900/40 to-blue-600/20 border border-blue-500/30 rounded-2xl shadow-[0_0_15px_rgba(59,130,246,0.15)]">
+                                    <div class="text-xs font-bold text-blue-300" data-key="perf_high">أداء متميز (فائق)</div>
+                                    <div class="text-end" dir="ltr">
+                                        <div class="text-xl font-black text-white"><span id="probSalaryHigh">0</span></div>
+                                        <div class="text-xs font-bold text-green-400">+10% (<span id="probIncHigh">0</span> <span class="currency-label"></span>)</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB: INCREASE CALCULATOR -->
+        <div id="increase" class="tab-content space-y-6">
+            <div class="mb-4 px-2">
+                <h2 class="text-3xl font-bold text-gray-900" data-key="inc_title">الزيادات السنوية</h2>
+                <p class="text-sm font-medium text-gray-500 mt-1" data-key="inc_subtitle">للموظفين الحاليين بناءً على الأداء والسوق.</p>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6">
+                <!-- INPUTS -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="apple-card p-6">
+                        <h4 class="font-bold text-gray-900 mb-4 text-lg" data-key="inc_step1">1. بيانات الاستحقاق</h4>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 mb-2" data-key="inc_current_sal">الراتب الحالي</label>
+                                <input type="number" id="incCurrentSal" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl font-mono text-lg font-bold focus:outline-none focus:border-blue-500 transition" value="15000" oninput="calcIncrease()">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-gray-500 mb-2" data-key="inc_months">الأشهر منذ آخر تعديل</label>
+                                <input type="number" id="incMonths" class="w-full p-3 bg-gray-50 border border-gray-200 rounded-xl font-mono font-bold focus:outline-none focus:border-blue-500 transition" value="12" oninput="calcIncrease()">
+                                <p id="incEligibleMsg" class="text-xs mt-2 font-bold"></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="incMetrics" class="apple-card p-6 transition-opacity duration-300">
+                        <h4 class="font-bold text-gray-900 mb-6 text-lg" data-key="inc_step2">2. التقييم والنمو</h4>
+                        
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between text-sm font-medium mb-2">
+                                    <span class="text-gray-700" data-key="inc_lbl_perf">الكفاءة (المهام)</span>
+                                    <span id="valIncPerf" class="font-bold text-blue-600 bg-blue-50 px-2 py-0.5 rounded-md">80%</span>
+                                </div>
+                                <input type="range" id="scoreIncPerf" min="0" max="100" value="80" oninput="calcIncrease()">
+                            </div>
+
+                            <div>
+                                <div class="flex justify-between text-sm font-medium mb-2">
+                                    <span class="text-gray-700" data-key="inc_lbl_growth">النمو العلمي والمهني</span>
+                                    <span id="valIncGrowth" class="font-bold text-teal-600 bg-teal-50 px-2 py-0.5 rounded-md">50%</span>
+                                </div>
+                                <input type="range" id="scoreIncGrowth" min="0" max="100" value="50" oninput="calcIncrease()">
+                            </div>
+
+                            <div class="pt-4 border-t border-gray-100">
+                                <h5 class="text-sm font-bold text-gray-900 mb-3" data-key="inc_lbl_market">عوامل السوق (Max)</h5>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-gray-500 mb-1" data-key="inc_inflation">التضخم (10%)</label>
+                                        <input type="number" id="incInflation" class="w-full p-2 bg-gray-50 border border-gray-200 rounded-lg text-sm text-center font-bold" value="5" min="0" max="10" oninput="validateInput(this, 10); calcIncrease()">
+                                    </div>
+                                    <div>
+                                        <label class="block text-[10px] font-bold text-gray-500 mb-1" data-key="inc_compete">التنافسية (15%)</label>
+                                        <input type="number" id="incCompete" class="w-full p-2 bg-gray-50 border border-gray-200 rounded-lg text-sm text-center font-bold" value="0" min="0" max="15" oninput="validateInput(this, 15); calcIncrease()">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OUTPUTS -->
+                <div class="lg:col-span-7 sticky top-24">
+                    <div id="incResultCard" class="apple-card overflow-hidden shadow-xl border-0 bg-[#1c1c1e] text-white relative h-full min-h-[400px] flex flex-col">
+                        
+                        <!-- Overlay Block -->
+                        <div id="incWarningOverlay" class="absolute inset-0 dark-glass z-20 flex flex-col items-center justify-center text-center p-8 hidden">
+                            <div class="w-16 h-16 bg-amber-500/20 rounded-full flex items-center justify-center mb-4">
+                                <span class="text-3xl">⏳</span>
+                            </div>
+                            <h3 class="text-2xl font-bold mb-2 text-white" data-key="inc_warn_title">غير مستحق حالياً</h3>
+                            <p class="text-gray-400 text-sm font-medium" data-key="inc_warn_msg">يجب مرور 11 شهراً على الأقل.</p>
+                        </div>
+
+                        <div class="p-8 pb-10 bg-gradient-to-br from-[#2c2c2e] to-[#1c1c1e] border-b border-white/10">
+                            <h3 class="text-gray-400 text-xs font-semibold tracking-wider uppercase mb-4" data-key="inc_res_new_salary">الراتب الجديد المقترح</h3>
+                            <div class="flex items-baseline gap-2 mb-6" dir="ltr">
+                                <span id="resIncNewSalary" class="text-6xl font-black tracking-tighter text-white">0</span>
+                                <span class="text-xl font-bold text-green-500 currency-label">EGP</span>
+                            </div>
+                            
+                            <div class="flex gap-3">
+                                <div class="bg-green-500/20 text-green-400 border border-green-500/30 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-1" dir="ltr">
+                                    +<span id="resIncAmount">0</span> <span class="currency-label text-[10px]">EGP</span>
+                                </div>
+                                <div class="bg-blue-500/20 text-blue-400 border border-blue-500/30 px-4 py-2 rounded-xl text-sm font-bold flex items-center gap-1" dir="ltr">
+                                    +<span id="resIncPercent">0</span>%
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-8 bg-[#1c1c1e] flex-grow">
+                            <h4 class="text-xs font-bold text-gray-500 uppercase tracking-widest mb-6" data-key="inc_breakdown">تفاصيل الزيادة</h4>
+                            
+                            <div class="space-y-5">
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold text-gray-300 mb-2">
+                                        <span data-key="inc_lbl_perf_short">الكفاءة (المهام)</span>
+                                        <span id="breakPerf" class="text-white" dir="ltr">0</span>
+                                    </div>
+                                    <div class="h-2 bg-[#3a3a3c] rounded-full overflow-hidden">
+                                        <div id="barIncPerf" class="h-full bg-blue-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold text-gray-300 mb-2">
+                                        <span data-key="inc_lbl_growth">النمو المهني</span>
+                                        <span id="breakGrowth" class="text-white" dir="ltr">0</span>
+                                    </div>
+                                    <div class="h-2 bg-[#3a3a3c] rounded-full overflow-hidden">
+                                        <div id="barIncGrowth" class="h-full bg-teal-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div class="flex justify-between text-xs font-bold text-gray-300 mb-2">
+                                        <span data-key="inc_lbl_market">عوامل السوق</span>
+                                        <span id="breakMarket" class="text-white" dir="ltr">0</span>
+                                    </div>
+                                    <div class="h-2 bg-[#3a3a3c] rounded-full overflow-hidden">
+                                        <div id="barIncMarket" class="h-full bg-rose-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer class="text-center text-gray-400 text-xs font-medium border-t border-gray-200/60 pt-6 pb-2">
+            <p data-key="footer_copy">© 2026 شركة المنابر للاستشارات الهندسية - إدارة التصميم</p>
+        </footer>
+
+    </main>
+
+    <script>
+        // --- Globals ---
+        let currentLang = 'ar';
+        let currentBranch = 'cairo'; 
+
+        // --- Data: Salary Bands ---
+        const salaryBands = [
+            { grade: "G0", expLabel: { en: "Intern / Draftsperson", ar: "متدرب" }, minExp: 0, maxExp: 0.9, minSal: { cairo: 7000, riyadh: 4000 }, maxSal: { cairo: 10000, riyadh: 6900 }, roles: { en: "Intern / Draftsperson", ar: "متدرب / رسام" } },
+            { grade: "G1", expLabel: { en: "0-2 Years", ar: "0-2 سنوات" }, minExp: 0, maxExp: 2, minSal: { cairo: 10500, riyadh: 7000 }, maxSal: { cairo: 19000, riyadh: 10500 }, roles: { en: "Asst. Architect / Asst. Engineer / Technical Specialist / Technician / Professional Draftsperson", ar: "معماري مساعد / مهندس مساعد / أخصائي تقني / فني / رسام محترف" } },
+            { grade: "G2", expLabel: { en: "3-5 Years", ar: "3-5 سنوات" }, minExp: 2, maxExp: 6, minSal: { cairo: 19500, riyadh: 11000 }, maxSal: { cairo: 29000, riyadh: 15000 }, roles: { en: "Architect / Engineer", ar: "معماري / مهندس" } },
+            { grade: "G3", expLabel: { en: "6-8 Years", ar: "6-8 سنوات" }, minExp: 6, maxExp: 9, minSal: { cairo: 29500, riyadh: 15500 }, maxSal: { cairo: 45000, riyadh: 16500 }, roles: { en: "Senior Architect / Senior Engineer", ar: "معماري أول / مهندس أول" } },
+            { grade: "G4", expLabel: { en: "9-12 Years", ar: "9-12 سنوات" }, minExp: 9, maxExp: 12, minSal: { cairo: 45500, riyadh: 17000 }, maxSal: { cairo: 60000, riyadh: 20000 }, roles: { en: "Team Lead / BU Lead / PM / Professional Engineer / Principal Engineer", ar: "قائد فريق / مشرف تخصص / مدير مشاريع / مهندس محترف / مهندس رئيسي" } },
+            { grade: "G5", expLabel: { en: "12-15 Years", ar: "12-15 سنة" }, minExp: 12, maxExp: 15, minSal: { cairo: 60500, riyadh: 20500 }, maxSal: { cairo: 79000, riyadh: 25000 }, roles: { en: "Disc. Manager / Dept Manager / Expert Engineer / Chief Engineer / Consultant", ar: "مدير تخصص / مدير قسم / مدير وحدة اعمال / مهندس خبير / كبير مهندسين / مستشار" } },
+            { grade: "G6", expLabel: { en: "+15 Years", ar: "+15 سنة" }, minExp: 15, maxExp: 40, minSal: { cairo: 79500, riyadh: 25000 }, maxSal: { cairo: 150000, riyadh: 40000 }, roles: { en: "Department Director", ar: "مدير إدارة" } }
+        ];
+
+        // --- Translations (Condensed for space, original content kept) ---
+        const translations = {
+            ar: {
+                nav_brand: 'شركة المنابر للاستشارات الهندسية', nav_sub_brand: 'إدارة التصميم - تقدير الرواتب', nav_overview: 'نظرة عامة', nav_guide: 'دليل المستخدم', nav_bands: 'الرواتب', nav_sim: 'التعيين', nav_increase: 'الزيادة', hero_title: 'نظام تقييم الكفاءات وتحديد الرواتب', hero_subtitle: 'منهجية علمية ترتكز على القيمة المضافة والكفاءة التشغيلية لمهندسي التصميم.', hero_branch_label: 'الفرع:', hero_version_label: 'الإصدار:', logic_title: 'منطق التقييم', logic_desc: 'عملية خطية تبدأ بالموارد البشرية ثم التقييم الفني.', step1_badge: 'المرحلة 1', step1_title: 'شروط القبول المبدئي', step1_desc: 'الاستبعاد الفوري في حال عدم الاستيفاء.', req_english: 'إتقان اللغة والتواصل', req_culture: 'الملاءمة الثقافية', req_docs: 'الشهادة الأكاديمية والاعتمادات', step2_badge: 'المرحلة 2', step2_title: 'التقييم الفني الموزون (100%)', w_exp: 'الخبرة', w_tech: 'الفني', w_degree: 'العلمية', w_cert: 'المهنية', w_admin: 'الإدارية', guide_title: 'دليل السياسات والإجراءات', guide_sec1_title: '1. المقدمة والهدف', guide_sec1_desc: 'يسعى النظام للارتقاء بعملية التوظيف وتحديد المخصصات بموضوعية.', obj_1: 'الموضوعية', obj_1_desc: 'ربط الراتب بالدرجة الفنية وليس الخبرة فقط.', obj_2: 'العدالة', obj_2_desc: 'توحيد المعايير.', obj_3: 'التحفيز', obj_3_desc: 'ربط المستحقات بالأداء.', guide_sec2_title: '2. المسؤوليات والصلاحيات', col_role: 'الدور الوظيفي', col_tasks: 'المهام', col_auth: 'الصلاحية', role_hr: 'إدارة الموارد البشرية', auth_hr: 'اعتماد إجرائي', role_mgr: 'المدير الفني المباشر', auth_mgr: 'توصية فنية', role_head: 'مدير التصميم', auth_head: 'اعتماد نهائي', role_exec: 'الإدارة العليا', auth_exec: 'اعتماد استثنائي', guide_sec4_title: 'احتساب الراتب وجبر الكسور', guide_sec4_formula: '(النسبة × (الأعلى - الأدنى)) + الأدنى', guide_sec4_desc2: 'يتم التقريب لأقرب وحدة صحيحة.', guide_sec5_title: 'حافز ما بعد التثبيت', prob_high: 'أداء متميز (فائق)', prob_mid: 'أداء قياسي (جيد)', bands_title: 'نطاقات الرواتب', bands_subtitle: 'القيم معروضة بناءً على الفرع المحدد.', tbl_grade: 'الدرجة', tbl_exp: 'الخبرة', tbl_pos: 'المسميات', sim_title: 'محاكي التعيين', err_gate_title: 'الصلاحية مقفلة', err_gate_msg: 'يجب تفعيل الشروط الأساسية أولاً.', res_gross: 'الراتب الإجمالي المقترح', res_total: 'التقييم الكلي', res_floor: 'الحد الأدنى', res_ceiling: 'الحد الأعلى', prob_scenarios_title: 'ما بعد فترة التجربة', perf_mid: 'أداء قياسي (جيد)', perf_high: 'أداء متميز (فائق)', inc_title: 'الزيادات السنوية', inc_subtitle: 'للموظفين الحاليين بناءً على الأداء والسوق.', inc_step1: '1. بيانات الاستحقاق', inc_current_sal: 'الراتب الحالي', inc_months: 'الأشهر منذ آخر تعديل', inc_step2: '2. التقييم والنمو', inc_lbl_perf: 'الكفاءة (المهام)', inc_lbl_perf_short: 'الكفاءة', inc_lbl_growth: 'النمو المهني', inc_lbl_market: 'عوامل السوق (Max)', inc_inflation: 'التضخم (10%)', inc_compete: 'التنافسية (15%)', inc_warn_title: 'غير مستحق حالياً', inc_warn_msg: 'يجب مرور 11 شهراً على الأقل.', inc_res_new_salary: 'الراتب الجديد المقترح', inc_breakdown: 'تفاصيل الزيادة', branch_cairo: 'القاهرة', branch_riyadh: 'الرياض', curr_egp: 'ج.م', curr_sar: 'ر.س', footer_copy: '© 2026 شركة المنابر للاستشارات الهندسية - إدارة التصميم'
+            },
+            en: {
+                nav_brand: 'Al Mnabr Engineering', nav_sub_brand: 'Design Dept - Salary Estimation', nav_overview: 'Overview', nav_guide: 'Policy Guide', nav_bands: 'Bands', nav_sim: 'Simulator', nav_increase: 'Increase', hero_title: 'Competency & Salary System', hero_subtitle: 'Scientific methodology based on Value & Efficiency.', hero_branch_label: 'Branch:', hero_version_label: 'Version:', logic_title: 'Evaluation Logic', logic_desc: 'Linear process: HR then Technical.', step1_badge: 'Step 1', step1_title: 'Prerequisites', step1_desc: 'Immediate disqualification if failed.', req_english: 'English Proficiency', req_culture: 'Cultural Fit', req_docs: 'Academic Certifications', step2_badge: 'Step 2', step2_title: 'Weighted Technical (100%)', w_exp: 'Experience', w_tech: 'Technical', w_degree: 'Academic', w_cert: 'Certs', w_admin: 'Admin', guide_title: 'Policy & Procedures Guide', guide_sec1_title: '1. Introduction', guide_sec1_desc: 'Objective framework for compensation.', obj_1: 'Objectivity', obj_1_desc: 'Linked to technical grade.', obj_2: 'Fairness', obj_2_desc: 'Standardized criteria.', obj_3: 'Motivation', obj_3_desc: 'Linked to performance.', guide_sec2_title: '2. Responsibilities', col_role: 'Role', col_tasks: 'Tasks', col_auth: 'Authority', role_hr: 'HR Dept', auth_hr: 'Procedural', role_mgr: 'Direct Mgr', auth_mgr: 'Recommendation', role_head: 'Design Head', auth_head: 'Final Approval', role_exec: 'Top Mgt', auth_exec: 'Exceptional', guide_sec4_title: 'Salary Calc & Rounding', guide_sec4_formula: '(Score% × (Max - Min)) + Min', guide_sec4_desc2: 'Rounded to clean units.', guide_sec5_title: 'Post-Probation Bonus', prob_high: 'Outstanding (10/10)', prob_mid: 'Standard (5/10)', bands_title: 'Salary Bands', bands_subtitle: 'Values reflect selected branch.', tbl_grade: 'Grade', tbl_exp: 'Experience', tbl_pos: 'Titles', sim_title: 'Hiring Simulator', err_gate_title: 'Locked', err_gate_msg: 'Activate prerequisites first.', res_gross: 'Proposed Gross Salary', res_total: 'Total Score', res_floor: 'Band Min', res_ceiling: 'Band Max', prob_scenarios_title: 'Post-Probation Scenarios', perf_mid: 'Standard (Good)', perf_high: 'Outstanding (Exceptional)', inc_title: 'Annual Increases', inc_subtitle: 'Based on performance and market.', inc_step1: '1. Eligibility', inc_current_sal: 'Current Salary', inc_months: 'Months since last adj.', inc_step2: '2. Eval & Growth', inc_lbl_perf: 'Efficiency (Tasks)', inc_lbl_perf_short: 'Efficiency', inc_lbl_growth: 'Prof. Growth', inc_lbl_market: 'Market Factors (Max)', inc_inflation: 'Inflation (10%)', inc_compete: 'Competitiveness (15%)', inc_warn_title: 'Not Eligible', inc_warn_msg: 'Minimum 11 months required.', inc_res_new_salary: 'Proposed New Salary', inc_breakdown: 'Breakdown', branch_cairo: 'Cairo', branch_riyadh: 'Riyadh', curr_egp: 'EGP', curr_sar: 'SAR', footer_copy: '© 2026 Al Mnabr Engineering Consulting - Design Dept'
+            }
+        };
+
+        let weightsChart, salaryChart;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            applyTranslations();
+            initTable();
+            initCharts();
+            updateCalculator(); 
+            calcIncrease();
+        });
+
+        function validateInput(el, max) {
+            if(el.value > max) el.value = max;
+            if(el.value < 0) el.value = 0;
+        }
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            
+            document.querySelectorAll('.seg-btn').forEach(btn => btn.classList.remove('nav-active'));
+            const btn = document.getElementById('btn-' + tabId);
+            if(btn) btn.classList.add('nav-active');
+
+            if(tabId === 'overview' && typeof weightsChart !== 'undefined') weightsChart.update();
+            if(tabId === 'bands' && typeof salaryChart !== 'undefined') salaryChart.update();
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            const isAr = currentLang === 'ar';
+            document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+            document.documentElement.lang = currentLang;
+            document.getElementById('langLabel').innerText = isAr ? 'English' : 'عربي';
+            
+            applyTranslations();
+            initTable();
+            updateChartsLang();
+            updateCalculator();
+            calcIncrease();
+        }
+
+        function toggleBranch() {
+            currentBranch = currentBranch === 'cairo' ? 'riyadh' : 'cairo';
+            applyTranslations(); 
+            initTable();         
+            updateChartsLang();  
+            updateCalculator();  
+            calcIncrease();      
+        }
+
+        function applyTranslations() {
+            const t = translations[currentLang];
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if (t[key]) el.innerHTML = t[key];
+            });
+
+            document.getElementById('heroBranchName').innerText = currentBranch === 'cairo' ? t.branch_cairo : t.branch_riyadh;
+            document.getElementById('branchLabel').innerText = currentBranch === 'cairo' ? t.branch_cairo : t.branch_riyadh;
+            document.getElementById('branchFlag').innerText = currentBranch === 'cairo' ? '🇪🇬' : '🇸🇦';
+            
+            const curr = currentBranch === 'cairo' ? t.curr_egp : t.curr_sar;
+            document.querySelectorAll('.currency-label').forEach(el => el.innerText = curr);
+            
+            const tblHeader = document.getElementById('tblRangeHeader');
+            if(tblHeader && t.tbl_range) tblHeader.innerText = `${t.tbl_range} (${curr})`;
+        }
+
+        function initTable() {
+            const tbody = document.getElementById('bandsTableBody');
+            tbody.innerHTML = '';
+            salaryBands.forEach(band => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-gray-50 transition-colors";
+                const minS = band.minSal[currentBranch];
+                const maxS = band.maxSal[currentBranch];
+                let rangeText = minS === maxS ? `${minS.toLocaleString()}` : 
+                                band.grade === 'G6' ? (currentLang === 'ar' ? `+${minS.toLocaleString()}` : `${minS.toLocaleString()}+`) : 
+                                `${minS.toLocaleString()} - ${maxS.toLocaleString()}`;
+                tr.innerHTML = `
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900 text-start">${band.grade}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500 font-medium text-start">${band.expLabel[currentLang]}</td>
+                    <td class="px-6 py-4 text-sm text-gray-500 hidden md:table-cell text-start">${band.roles[currentLang]}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-end font-mono text-gray-800 font-bold" dir="ltr">${rangeText}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function initCharts() {
+            const t = translations[currentLang];
+            // Chart.js global defaults for Apple look
+            Chart.defaults.font.family = "'Inter', -apple-system, sans-serif";
+            Chart.defaults.color = '#8e8e93';
+
+            const weightsEl = document.getElementById('weightsChart');
+            if(weightsEl) {
+                weightsChart = new Chart(weightsEl.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: [t.w_exp, t.w_tech, t.w_degree, t.w_cert, t.w_admin],
+                        datasets: [{
+                            data: [45, 25, 10, 10, 10],
+                            backgroundColor: ['#34c759', '#32ade6', '#ff9500', '#30b0c7', '#af52de'],
+                            borderWidth: 2, borderColor: '#ffffff', hoverOffset: 4
+                        }]
+                    },
+                    options: { responsive: true, maintainAspectRatio: false, cutout: '75%', plugins: { legend: { display: false } } }
+                });
+            }
+
+            const salaryEl = document.getElementById('salaryChart');
+            if(salaryEl) {
+                const labels = salaryBands.map(b => b.grade);
+                const dataRange = salaryBands.map(b => [b.minSal[currentBranch], b.maxSal[currentBranch]]);
+                salaryChart = new Chart(salaryEl.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            data: dataRange,
+                            backgroundColor: '#007aff',
+                            borderRadius: 8, // Apple rounded bars
+                            borderSkipped: false,
+                            barPercentage: 0.6,
+                        }]
+                    },
+                    options: {
+                        indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+                        scales: {
+                            x: { grid: { color: '#f2f2f7' }, ticks: { callback: v => v.toLocaleString(), font: { size: 11 } } },
+                            y: { grid: { display: false }, ticks: { font: { weight: 'bold', color: '#1c1c1e'} } }
+                        },
+                        plugins: { legend: { display: false } }
+                    }
+                });
+            }
+        }
+
+        function updateChartsLang() {
+            const t = translations[currentLang];
+            if(typeof weightsChart !== 'undefined') {
+                weightsChart.data.labels = [t.w_exp, t.w_tech, t.w_degree, t.w_cert, t.w_admin];
+                weightsChart.update();
+            }
+            if(typeof salaryChart !== 'undefined') {
+                salaryChart.data.datasets[0].data = salaryBands.map(b => [b.minSal[currentBranch], b.maxSal[currentBranch]]);
+                salaryChart.options.scales.x.position = currentLang === 'ar' ? 'top' : 'bottom';
+                salaryChart.options.scales.y.position = currentLang === 'ar' ? 'right' : 'left';
+                salaryChart.update();
+            }
+        }
+
+        function updateCalculator() {
+            const t = translations[currentLang];
+            const isEnglish = document.getElementById('checkEnglish').checked;
+            const isCulture = document.getElementById('checkCulture').checked;
+            const isDoc = document.getElementById('checkDoc').checked;
+            
+            const overlay = document.getElementById('gateOverlay');
+            const inputContainer = document.getElementById('inputContainer');
+            
+            if (!isEnglish || !isCulture || !isDoc) {
+                overlay.classList.remove('hidden', 'opacity-0');
+                inputContainer.classList.add('opacity-40', 'pointer-events-none');
+                return;
+            } else {
+                overlay.classList.add('hidden', 'opacity-0');
+                inputContainer.classList.remove('opacity-40', 'pointer-events-none');
+            }
+
+            const years = parseFloat(document.getElementById('inputYears').value) || 0;
+            const scoreTech = parseInt(document.getElementById('scoreTech').value) || 0;
+            const scoreDegree = parseInt(document.getElementById('scoreDegree').value) || 0;
+            const scoreCert = parseInt(document.getElementById('scoreCert').value) || 0;
+            const scoreAdmin = parseInt(document.getElementById('scoreAdmin').value) || 0;
+            
+            document.getElementById('valTech').innerText = scoreTech + '/10';
+            document.getElementById('valDegree').innerText = scoreDegree + '/10';
+            document.getElementById('valCert').innerText = scoreCert + '/10';
+            document.getElementById('valAdmin').innerText = scoreAdmin + '/10';
+            
+            let band = salaryBands.find(b => years >= b.minExp && years < b.maxExp);
+            if (!band && years >= 15) band = salaryBands[6]; 
+            if (!band) band = salaryBands[0]; 
+
+            const bandMin = band.minSal[currentBranch];
+            const bandMax = band.maxSal[currentBranch];
+
+            let expProgress = band.maxExp !== band.minExp && band.grade !== 'G6' ? (years - band.minExp) / (band.maxExp - band.minExp) : (band.grade === 'G6' ? Math.min(1, (years - 15) / 10) : 0.5);
+            expProgress = Math.max(0, Math.min(1, expProgress));
+            
+            const expPoints = expProgress * 45;
+            const techPoints = (scoreTech / 10) * 25;
+            const degreePoints = (scoreDegree / 10) * 10;
+            const certPoints = (scoreCert / 10) * 10;
+            const adminPoints = (scoreAdmin / 10) * 10;
+            const totalScore = expPoints + techPoints + degreePoints + certPoints + adminPoints;
+
+            const salaryRange = bandMax - bandMin;
+            let rawSalary = bandMin;
+            if (salaryRange > 0) rawSalary = bandMin + (salaryRange * (totalScore / 100));
+
+            let roundFactor = currentBranch === 'cairo' ? 500 : 100;
+            const finalBaseSalary = Math.ceil(rawSalary / roundFactor) * roundFactor;
+
+            document.getElementById('resultSalary').innerText = (finalBaseSalary || 0).toLocaleString('en-US');
+            document.getElementById('resultGrade').innerText = band.grade;
+            document.getElementById('resultRole').innerText = band.roles[currentLang].split('/')[0].trim();
+            document.getElementById('resultTotalScore').innerText = (totalScore || 0).toFixed(1) + '%';
+            document.getElementById('resultMin').innerText = (bandMin || 0).toLocaleString('en-US');
+            document.getElementById('resultMax').innerText = bandMin === bandMax ? 'Fixed' : (band.grade === 'G6' ? 'Open' : (bandMax || 0).toLocaleString('en-US'));
+
+            document.getElementById('barExp').style.width = (expPoints || 0) + '%';
+            document.getElementById('barTech').style.width = (techPoints || 0) + '%';
+            document.getElementById('barDegree').style.width = (degreePoints || 0) + '%';
+            document.getElementById('barCert').style.width = (certPoints || 0) + '%';
+            document.getElementById('barAdmin').style.width = (adminPoints || 0) + '%';
+
+            const finalMid = Math.ceil((finalBaseSalary * 1.05) / roundFactor) * roundFactor;
+            const finalHigh = Math.ceil((finalBaseSalary * 1.10) / roundFactor) * roundFactor;
+            
+            document.getElementById('probSalaryMid').innerText = (finalMid || 0).toLocaleString('en-US');
+            document.getElementById('probIncMid').innerText = '+' + (finalMid - finalBaseSalary).toLocaleString('en-US');
+            document.getElementById('probSalaryHigh').innerText = (finalHigh || 0).toLocaleString('en-US');
+            document.getElementById('probIncHigh').innerText = '+' + (finalHigh - finalBaseSalary).toLocaleString('en-US');
+        }
+
+        function calcIncrease() {
+            const currentSalary = parseFloat(document.getElementById('incCurrentSal').value) || 0;
+            const months = parseFloat(document.getElementById('incMonths').value) || 0;
+            const scorePerf = parseInt(document.getElementById('scoreIncPerf').value) || 0; 
+            const scoreGrowth = parseInt(document.getElementById('scoreIncGrowth').value) || 0; 
+            
+            let inflation = parseFloat(document.getElementById('incInflation').value) || 0;
+            let competitiveness = parseFloat(document.getElementById('incCompete').value) || 0;
+            
+            if (inflation > 10) inflation = 10;
+            if (competitiveness > 15) competitiveness = 15;
+
+            document.getElementById('valIncPerf').innerText = scorePerf + '%';
+            document.getElementById('valIncGrowth').innerText = scoreGrowth + '%';
+
+            const warningOverlay = document.getElementById('incWarningOverlay');
+            const incEligibleMsg = document.getElementById('incEligibleMsg');
+            const inputsArea = document.getElementById('incMetrics');
+
+            if (months < 11) {
+                warningOverlay.classList.remove('hidden');
+                inputsArea.classList.add('opacity-40', 'pointer-events-none');
+                incEligibleMsg.innerText = currentLang === 'ar' ? "غير مستحق" : "Not Eligible";
+                incEligibleMsg.className = "text-xs mt-2 text-red-500 font-bold";
+                return;
+            } else {
+                warningOverlay.classList.add('hidden');
+                inputsArea.classList.remove('opacity-40', 'pointer-events-none');
+                incEligibleMsg.innerText = currentLang === 'ar' ? "مستحق للتقييم" : "Eligible";
+                incEligibleMsg.className = "text-xs mt-2 text-green-500 font-bold";
+            }
+
+            const perfIncreaseAmount = currentSalary * 0.10 * (scorePerf / 100);
+            const growthIncreaseAmount = currentSalary * 0.05 * (scoreGrowth / 100);
+            const marketIncreaseAmount = currentSalary * ((inflation + competitiveness) / 100);
+
+            let totalIncrease = perfIncreaseAmount + growthIncreaseAmount + marketIncreaseAmount;
+            let roundFactor = currentBranch === 'cairo' ? 500 : 100;
+            totalIncrease = Math.ceil(totalIncrease / roundFactor) * roundFactor;
+            const newSalary = currentSalary + totalIncrease;
+
+            document.getElementById('resIncNewSalary').innerText = (Math.round(newSalary) || 0).toLocaleString('en-US');
+            document.getElementById('resIncAmount').innerText = (Math.round(totalIncrease) || 0).toLocaleString('en-US');
+            document.getElementById('resIncPercent').innerText = currentSalary > 0 ? ((totalIncrease / currentSalary) * 100).toFixed(1) : "0.0";
+
+            const safeTotal = Math.max(1, perfIncreaseAmount + growthIncreaseAmount + marketIncreaseAmount);
+            document.getElementById('barIncPerf').style.width = ((perfIncreaseAmount / safeTotal) * 100) + '%';
+            document.getElementById('barIncGrowth').style.width = ((growthIncreaseAmount / safeTotal) * 100) + '%';
+            document.getElementById('barIncMarket').style.width = ((marketIncreaseAmount / safeTotal) * 100) + '%';
+
+            const currSymbol = currentBranch === 'cairo' ? (currentLang === 'ar'? 'ج.م': 'EGP') : (currentLang === 'ar'? 'ر.س':'SAR');
+            document.getElementById('breakPerf').innerHTML = `+${Math.round(perfIncreaseAmount).toLocaleString()} ${currSymbol}`;
+            document.getElementById('breakGrowth').innerHTML = `+${Math.round(growthIncreaseAmount).toLocaleString()} ${currSymbol}`;
+            document.getElementById('breakMarket').innerHTML = `+${Math.round(marketIncreaseAmount).toLocaleString()} ${currSymbol}`;
+        }
+    </script>
+</body>
+</html>
